@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{TITLE}}</title>
+<link rel="stylesheet" href="/css/theme.css">
+</head>
+<body>
+{{HEADER}}
+<main class="page stack">
+  <section class="kpis" id="kpis"></section>
+
+  <section class="notice info">{{ICON:info}}<span><b>How migration works:</b> choose the Excel file, check the preview, then confirm. Nothing is deleted. Running the same file again never creates duplicates (each date + center/branch is stored once), and an automatic database backup is taken before every import.</span></section>
+
+  <section class="grid" style="grid-template-columns:repeat(2,minmax(0,1fr))">
+    <div class="card" id="card-filegate" data-kind="filegate"></div>
+    <div class="card" id="card-branches" data-kind="branches"></div>
+  </section>
+
+  <section class="grid" style="grid-template-columns:minmax(0,1fr) minmax(0,1fr)">
+    <div class="card">
+      <div class="card-head"><h3>{{ICON:shield}} Backups &amp; safety copies</h3><span class="spacer"></span><button class="btn btn-sm btn-primary" id="backupBtn">{{ICON:database}} Back up now</button></div>
+      <div class="row" style="margin-bottom:10px">
+        <button class="btn btn-sm" id="expFg">{{ICON:file-excel}} Download file_counts.xlsx</button>
+        <button class="btn btn-sm" id="expBr">{{ICON:file-excel}} Download files.xlsx</button>
+      </div>
+      <div id="backups"></div>
+    </div>
+    <div class="card">
+      <div class="card-head"><h3>{{ICON:history}} Import history</h3></div>
+      <div id="history"></div>
+    </div>
+  </section>
+</main>
+{{FOOTER}}
+<script src="/js/common.js"></script>
+<script src="/js/sadmin.js"></script>
+</body>
+</html>

@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{TITLE}}</title>
+<link rel="stylesheet" href="/css/theme.css">
+</head>
+<body>
+{{HEADER}}
+<main class="page stack">
+  <section class="card toolbar">
+    <button class="btn" id="prevMonth">{{ICON:chevron-left}} Previous</button>
+    <div class="month-label" id="monthLabel">&nbsp;</div>
+    <button class="btn" id="nextMonth">Next {{ICON:chevron-right}}</button>
+    <button class="btn" id="thisMonth">{{ICON:calendar-check}} This month</button>
+    <input id="search" class="input" type="search" placeholder="Search branches..." style="width:200px" aria-label="Search branches">
+    <select id="filter" class="select" style="width:200px" aria-label="Filter by branch"><option value="">All Branches</option></select>
+    <button class="btn" id="resetBtn">{{ICON:redo}} Reset</button>
+    <span class="spacer"></span>
+    <button class="btn btn-ok" id="exportBtn">{{ICON:file-excel}} Export Excel</button>
+  </section>
+
+  <section class="kpis k3" id="kpis"></section>
+
+  <section>
+    <div class="card-head" style="margin-bottom:6px"><h2 style="font-size:14.5px;color:var(--navy);display:flex;gap:7px;align-items:center">{{ICON:building}} Branches this month <span class="sub" id="cardCount" style="font-weight:500;color:var(--muted);font-size:12px"></span></h2></div>
+    <div class="cards" id="cards"></div>
+    <div class="row" style="justify-content:center;margin-top:10px"><button class="btn" id="moreBtn" hidden>Show more</button></div>
+  </section>
+
+  <section class="card">
+    <div class="card-head"><h2>{{ICON:chart-line}} Monthly Trend &ndash; top 5 branches</h2></div>
+    <div class="chart-box" id="chartBox" style="--ch:290px"><canvas id="chart"></canvas></div>
+  </section>
+
+  <section class="card">
+    <div class="card-head"><h2>{{ICON:table}} Daily Records for <span id="tableMonth"></span></h2><span class="spacer"></span><span class="sub" id="tableInfo"></span></div>
+    <div id="tableHolder"></div>
+  </section>
+</main>
+{{FOOTER}}
+<script src="/vendor/chart.umd.min.js"></script>
+<script src="/js/common.js"></script>
+<script src="/js/br-month.js"></script>
+</body>
+</html>

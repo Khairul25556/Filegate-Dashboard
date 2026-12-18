@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{TITLE}}</title>
+<link rel="stylesheet" href="/css/theme.css">
+</head>
+<body>
+{{HEADER}}
+<main class="page stack">
+  <section class="card toolbar" aria-label="Search and filter">
+    <div style="position:relative;flex:1;min-width:220px;max-width:340px"><input id="search" class="input" type="search" placeholder="Search branches..." autocomplete="off" aria-label="Search branches"></div>
+    <select id="filter" class="select" style="width:240px" aria-label="Filter by branch"><option value="">All Branches</option></select>
+    <button class="btn" id="resetBtn">{{ICON:redo}} Reset</button>
+    <span class="spacer"></span>
+    <button class="btn" id="refreshBtn">{{ICON:sync}} Refresh</button>
+    <button class="btn btn-ok" id="exportBtn">{{ICON:file-excel}} Export Excel</button>
+  </section>
+
+  <section class="kpis k3" id="kpis"></section>
+
+  <section>
+    <div class="card-head" style="margin-bottom:6px"><h2 style="font-size:14.5px;color:var(--navy);display:flex;gap:7px;align-items:center">{{ICON:building}} Branch totals <span class="sub" id="cardCount" style="font-weight:500;color:var(--muted);font-size:12px"></span></h2></div>
+    <div class="cards" id="cards"></div>
+    <div class="row" style="justify-content:center;margin-top:10px"><button class="btn" id="moreBtn" hidden>Show more branches</button></div>
+  </section>
+
+  <section class="card">
+    <div class="card-head"><h2>{{ICON:list}} Southeast Bank All Branches</h2><span class="spacer"></span><button class="btn btn-sm" id="toggleList">{{ICON:chevron-down}} Expand</button></div>
+    <div id="allList" hidden></div>
+  </section>
+</main>
+{{FOOTER}}
+<script src="/js/common.js"></script>
+<script src="/js/br-all.js"></script>
+</body>
+</html>

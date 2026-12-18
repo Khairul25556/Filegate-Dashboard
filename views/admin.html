@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{TITLE}}</title>
+<link rel="stylesheet" href="/css/theme.css">
+</head>
+<body>
+{{HEADER}}
+<main class="page">
+  <div class="tabs" role="tablist" id="tabs">
+    <button class="tab" role="tab" data-tab="overview">{{ICON:home}} Overview</button>
+    <button class="tab" role="tab" data-tab="branch-files">{{ICON:file}} Branch Files</button>
+    <button class="tab" role="tab" data-tab="filegate">{{ICON:table}} FileGate Data</button>
+    <button class="tab" role="tab" data-tab="centers">{{ICON:city}} Centers</button>
+    <button class="tab" role="tab" data-tab="branches">{{ICON:building}} Branches</button>
+  </div>
+
+  <!-- OVERVIEW -->
+  <section id="tab-overview" class="stack" hidden>
+    <div class="kpis" id="ovKpis"></div>
+    <div class="grid cols-main-side">
+      <div class="card"><div class="card-head"><h3>{{ICON:history}} Recent changes</h3></div><div id="ovLog"></div></div>
+      <div class="card"><div class="card-head"><h3>{{ICON:bolt}} Quick actions</h3></div>
+        <div class="stack">
+          <button class="btn btn-primary" data-goto="branch-files">{{ICON:plus-circle}} Add branch files</button>
+          <button class="btn" data-goto="filegate">{{ICON:table}} Edit FileGate numbers</button>
+          <button class="btn" data-goto="centers">{{ICON:city}} Manage centers</button>
+          <button class="btn" data-goto="branches">{{ICON:building}} Manage branches</button>
+          <a class="btn" href="/file-count">{{ICON:chart-bar}} View dashboards</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BRANCH FILES -->
+  <section id="tab-branch-files" class="stack" hidden>
+    <div class="card">
+      <div class="card-head"><h3>{{ICON:plus-circle}} Add Files</h3><span class="sub">Numbers are added to what is already recorded for that branch and day.</span></div>
+      <form id="addForm" class="form-grid" novalidate>
+        <div class="field"><label for="addBranch">Branch</label><select class="select" id="addBranch" required><option value="">-- Select Branch --</option></select></div>
+        <div class="field"><label for="addCount">Files to add</label><input class="input num" id="addCount" type="number" min="1" step="1" placeholder="e.g. 25" required></div>
+        <div class="field"><label for="addDate">Date</label><input class="input" id="addDate" type="date" required></div>
+        <div class="field"><label>&nbsp;</label><button class="btn btn-primary" type="submit" id="addBtn">{{ICON:plus-circle}} Add Files</button></div>
+      </form>
+      <div id="addMsg" style="margin-top:8px"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><h3>{{ICON:list}} All Branches file list</h3><span class="sub" id="entSummary"></span><span class="spacer"></span>
+        <button class="btn btn-sm" id="entRefresh">{{ICON:sync}} Refresh</button>
+        <button class="btn btn-sm btn-ok" id="entExport">{{ICON:file-excel}} Export list</button>
+        <button class="btn btn-sm" id="entExportAll" title="The complete file in the original files.xlsx layout">{{ICON:download}} Full Excel</button></div>
+      <div class="row" style="margin-bottom:10px">
+        <div class="field" style="width:150px"><label for="fFrom">From</label><input class="input" type="date" id="fFrom"></div>
+        <div class="field" style="width:150px"><label for="fTo">To</label><input class="input" type="date" id="fTo"></div>
+        <div class="field" style="width:220px"><label for="fBranch">Branch</label><select class="select" id="fBranch"><option value="">All branches</option></select></div>
+        <div class="field" style="width:150px"><label for="fSort">Sort by</label><select class="select" id="fSort"><option value="date">Newest first</option><option value="count">Most files</option><option value="branch">Branch name</option></select></div>
+        <div class="field"><label>&nbsp;</label><div class="row"><button class="btn" data-preset="7">Last 7 days</button><button class="btn" data-preset="month">This month</button><button class="btn" data-preset="all">All time</button></div></div>
+      </div>
+      <div id="entTable"></div>
+      <div class="pager" id="entPager"></div>
+    </div>
+  </section>
+
+  <!-- FILEGATE -->
+  <section id="tab-filegate" class="stack" hidden>
+    <div class="card">
+      <div class="card-head"><h3>{{ICON:table}} FileGate daily numbers</h3><span class="sub">Edit any number, add or remove a day, then press Save Changes.</span><span class="spacer"></span>
+        <span class="badge off" id="fgDirty" hidden>Unsaved changes</span></div>
+      <div class="row" style="margin-bottom:10px">
+        <div class="field" style="width:150px"><label for="gFrom">From</label><input class="input" type="date" id="gFrom"></div>
+        <div class="field" style="width:150px"><label for="gTo">To</label><input class="input" type="date" id="gTo"></div>
+        <div class="field"><label>&nbsp;</label><div class="row"><button class="btn" id="gLoad">{{ICON:search}} Load</button><button class="btn" data-gpreset="7">Last 7 days</button><button class="btn" data-gpreset="month">This month</button></div></div>
+        <span class="spacer"></span>
+        <div class="field"><label>&nbsp;</label><div class="row">
+          <button class="btn" id="gAdd">{{ICON:plus}} Add New Row</button>
+          <button class="btn btn-ok" id="gSave" disabled>{{ICON:save}} Save Changes</button></div></div>
+      </div>
+      <div id="fgTable"></div>
+    </div>
+  </section>
+
+  <!-- CENTERS -->
+  <section id="tab-centers" class="stack" hidden>
+    <div class="card">
+      <div class="card-head"><h3>{{ICON:plus-circle}} Add a center</h3></div>
+      <form id="centerForm" class="row" novalidate><input class="input" id="centerName" placeholder="Center name, e.g. Barishal Center" maxlength="80" style="max-width:340px" aria-label="New center name"><button class="btn btn-primary" type="submit">{{ICON:plus}} Add Center</button></form>
+    </div>
+    <div class="card"><div class="card-head"><h3>{{ICON:city}} Centers</h3><span class="sub">Order here is the order of columns in the FileGate tables. Ranking is always by file count.</span></div><div id="centerTable"></div></div>
+  </section>
+
+  <!-- BRANCHES -->
+  <section id="tab-branches" class="stack" hidden>
+    <div class="card">
+      <div class="card-head"><h3>{{ICON:plus-circle}} Add a branch</h3></div>
+      <form id="branchForm" class="row" novalidate><input class="input" id="branchName" placeholder="Branch name" maxlength="80" style="max-width:340px" aria-label="New branch name"><button class="btn btn-primary" type="submit">{{ICON:plus}} Add Branch</button></form>
+    </div>
+    <div class="card"><div class="card-head"><h3>{{ICON:building}} Branches</h3><span class="sub" id="brCount"></span><span class="spacer"></span><input class="input" id="brSearch" type="search" placeholder="Search..." style="width:200px" aria-label="Search branches"></div><div id="branchTable"></div></div>
+  </section>
+</main>
+{{FOOTER}}
+<script src="/js/common.js"></script>
+<script src="/js/admin.js"></script>
+</body>
+</html>

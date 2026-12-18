@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{TITLE}}</title>
+<link rel="stylesheet" href="/css/theme.css">
+</head>
+<body>
+{{HEADER}}
+<main class="page stack">
+  <section class="card toolbar">
+    <h2 style="font-size:16px;color:var(--navy);display:flex;gap:8px;align-items:center">{{ICON:file}} Total Files Count <span class="sub" id="rangeText" style="font-weight:500;color:var(--muted);font-size:13px"></span></h2>
+    <span class="spacer"></span>
+    <button class="btn" id="refreshBtn">{{ICON:sync}} Refresh</button>
+    <button class="btn btn-ok" id="exportBtn">{{ICON:file-excel}} Export All Data</button>
+  </section>
+
+  <section class="kpis k3" id="kpis"></section>
+
+  <section class="grid cols-2">
+    <div class="card">
+      <div class="card-head"><h2>{{ICON:trophy}} All-time Center Ranking</h2><span class="spacer"></span><span class="sub" id="rankSub"></span></div>
+      <div id="ranking"></div>
+    </div>
+    <div class="card">
+      <div class="card-head"><h2>{{ICON:chart-line}} All Files Trend</h2><span class="spacer"></span>
+        <select id="gran" class="select" style="width:105px" aria-label="Group by"><option value="month">Monthly</option><option value="day">Daily</option></select>
+        <select id="chartType" class="select" style="width:130px" aria-label="Chart type"><option value="bar">Bar chart</option><option value="line">Line chart</option><option value="pie">Pie chart (total)</option></select></div>
+      <div class="chart-box" id="chartBox" style="--ch:340px"><canvas id="chart"></canvas></div>
+    </div>
+  </section>
+</main>
+{{FOOTER}}
+<script src="/vendor/chart.umd.min.js"></script>
+<script src="/js/common.js"></script>
+<script src="/js/rank.js"></script>
+<script src="/js/fc-all.js"></script>
+</body>
+</html>

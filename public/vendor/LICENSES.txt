@@ -1,0 +1,4 @@
+Third-party assets bundled for fully-offline use
+================================================
+Chart.js 4.x (chart.umd.min.js) - MIT License - https://www.chartjs.org
+Icons (icons.svg) - Font Awesome Free 6.5.2 SVG icons - CC BY 4.0 - https://fontawesome.com/license/free

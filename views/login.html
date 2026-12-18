@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{TITLE}}</title>
+<link rel="stylesheet" href="/css/theme.css">
+</head>
+<body>
+{{HEADER}}
+<main class="login-wrap">
+  <form class="card login-card" id="loginForm" autocomplete="on" novalidate>
+    <h1 id="loginTitle">{{ICON:lock}} Admin Login</h1>
+    <p class="lead" id="loginLead">Enter your credentials to open the admin panel.</p>
+    <div class="stack">
+      <div class="field"><label for="username">{{ICON:user}} Username</label><input class="input" id="username" name="username" autocomplete="username" required autofocus></div>
+      <div class="field"><label for="password">{{ICON:key}} Password</label><input class="input" id="password" name="password" type="password" autocomplete="current-password" required></div>
+      <div id="msg" role="alert"></div>
+      <button class="btn btn-primary btn-block" type="submit" id="loginBtn">{{ICON:sign-in}} Login</button>
+      <a class="btn btn-ghost btn-block" href="/">{{ICON:chevron-left}} Back to dashboard</a>
+      <p class="sub" style="color:var(--muted);font-size:12px;text-align:center">{{ICON:shield}} Authorised personnel only. Log out after each session.</p>
+    </div>
+  </form>
+</main>
+{{FOOTER}}
+<script src="/js/common.js"></script>
+<script src="/js/login.js"></script>
+</body>
+</html>
