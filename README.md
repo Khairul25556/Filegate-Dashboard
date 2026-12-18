@@ -43,8 +43,5 @@ Everything lives in `data/` (`sebplc.db`). Backups: `data/backups/` (automatic a
 - In-progress month comparisons use the same days of last month.
 - Footer links are external and only open where internet exists; the app itself needs none.
 
-## Security notes
-Change all default passwords in `.env`. Logins are throttled; state-changing API calls need a same-origin header (CSRF). `npm audit` reports advisories in ExcelJS transitive dependencies (zip extraction / CLI tools) that this app does not use.
-
 ## Tests
 `npm test` (52 API / migration / export / performance checks on a temporary database) and `node test/ui-test.js` (browser check at 1366×768; needs Playwright).
